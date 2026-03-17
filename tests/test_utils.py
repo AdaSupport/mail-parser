@@ -589,10 +589,11 @@ class TestUtilsEdgeCases(unittest.TestCase):
 
     def test_ported_string_handles_header_object(self):
         """
-        Test that ported_string can accept an email.header.Header object 
+        Test that ported_string can accept an email.header.Header object
         and return a decoded string without crashing.
         """
         from email.header import Header
+
         raw_val = 'attachment;\r\nfilename="Just a text – 2026.pdf'
         header_obj = Header(raw_val, charset="utf-8")
         result = ported_string(header_obj)
